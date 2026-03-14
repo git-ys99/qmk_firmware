@@ -42,12 +42,14 @@ void keyboard_post_init_user(void) {
 static void toggle_jis_mode(void) {
     is_jis_mode = !is_jis_mode;
     eeprom_write_byte((uint8_t *)EEPROM_JIS_MODE_ADDR, is_jis_mode);
+
+    //不要なため、LEDパターンの変更はコメントアウト
     // LEDパターンで状態を表示
-    if (is_jis_mode) {
-        rgb_matrix_mode_noeeprom(RGB_MATRIX_RAINDROPS); // JISモードはレインドロップパターン
-    } else {
-        rgb_matrix_mode_noeeprom(RGB_MATRIX_CYCLE_ALL); // USモードはレインボーパターン
-    }
+    // if (is_jis_mode) {
+    //     rgb_matrix_mode_noeeprom(RGB_MATRIX_RAINDROPS); // JISモードはレインドロップパターン
+    // } else {
+    //     rgb_matrix_mode_noeeprom(RGB_MATRIX_CYCLE_ALL); // USモードはレインボーパターン
+    // }
 }
 
 enum layers {
